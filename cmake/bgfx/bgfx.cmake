@@ -173,13 +173,16 @@ elseif(APPLE)
 	find_library(QUARTZCORE_LIBRARY QuartzCore)
 	find_library(IOKIT_LIBRARY IOKit)
 	find_library(COREFOUNDATION_LIBRARY CoreFoundation)
+	# Shared textures (BGFX_TEXTURE_EXTERNAL_SHARED) are made in IOSurfaces.
+	find_library(IOSURFACE_LIBRARY IOSurface)
 	mark_as_advanced(COCOA_LIBRARY)
 	mark_as_advanced(METAL_LIBRARY)
 	mark_as_advanced(QUARTZCORE_LIBRARY)
 	mark_as_advanced(IOKIT_LIBRARY)
 	mark_as_advanced(COREFOUNDATION_LIBRARY)
+	mark_as_advanced(IOSURFACE_LIBRARY)
 	target_link_libraries(
-		bgfx PUBLIC ${COCOA_LIBRARY} ${METAL_LIBRARY} ${QUARTZCORE_LIBRARY} ${IOKIT_LIBRARY} ${COREFOUNDATION_LIBRARY}
+		bgfx PUBLIC ${COCOA_LIBRARY} ${METAL_LIBRARY} ${QUARTZCORE_LIBRARY} ${IOKIT_LIBRARY} ${COREFOUNDATION_LIBRARY} ${IOSURFACE_LIBRARY}
 	)
 	if(BGFX_CONFIG_VIDEO)
 		find_library(VIDEOTOOLBOX_LIBRARY VideoToolbox)
